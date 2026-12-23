@@ -1,6 +1,8 @@
 // ===== শুধু এই ফাইলটা edit করুন =====
 const DEVELOPER = "Sample Developer";
-const EMAIL = "support@example.com";
+const EMAIL = "";  // খালি রাখলে email দেখাবে না, শুধু form থাকবে
+const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScyMHgCQBCRlVrxkxCJuB6c1c78TnckiJffYx4kq25ybGRnXA/viewform";
+const FORM_APP_FIELD = "entry.2034268381";  // form এর "App name" ঘর, app এর নাম নিজে থেকে বসে
 
 // প্রতিটা app এর জন্য একটা block। বাঁ পাশের key-টা URL এ যাবে: ?app=appx
 // true/false অবশ্যই app যা করে তার সাথে মিলিয়ে দিন।
