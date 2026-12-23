@@ -18,7 +18,7 @@ else {
   if (app.analytics) third.push("Analytics and crash reporting provider");
   if (app.ads) third.push("Advertising partners. Where required, the app asks for your permission before tracking you.");
   if (app.thirdPartyAI) third.push(`${app.thirdPartyAI}: content you choose to process with AI features is sent to this service, with your permission.`);
-  third.push("Google Forms: receives and stores the messages you send through our contact form.");
+  third.push("Google Forms: receives and stores the messages you send through our feedback form.");
   h += sec("Sharing with third parties", third.length
     ? `<p>We share information only with service providers needed for the purposes above, or when the law requires it. They must protect it to the same or an equal standard as this policy.</p>` + list(third)
     : `<p>We do not share your information with third parties, except when the law requires it.</p>`);

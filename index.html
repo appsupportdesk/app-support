@@ -3,15 +3,15 @@
 if (!app) appList("index.html", "Support");
 else {
   document.title = `${app.name} Support`;
-  let h = `<h1>${app.name} Support</h1><p>Need help, found a bug, or have a suggestion? Send us a message using the form below${EMAIL ? ` or email ${mail}` : ""}. We usually reply within 2 business days.</p>`;
+  let h = `<h1>${app.name} Support</h1><p>Need help, found a bug, or have a suggestion? Send us a message using the feedback form below${EMAIL ? ` or email ${mail}` : ""}. We usually reply within 2 business days.</p>`;
   h += sec("When you write to us", `<p>Please include:</p>` + list(["Your device model and iOS version", "The app version", "What happened and what you expected", "A screenshot, if possible"]));
-  h += sec("Contact us", contactForm);
+  h += sec("Feedback", feedbackForm);
   h += sec("The app is not working correctly", `<p>Update to the latest version, then close and reopen the app. If the problem continues, restart your device and contact us.</p>`);
   if (app.permissions.length) h += sec("A feature cannot access something", `<p>Open iOS Settings, find ${app.name}, and check the permissions.</p>`);
   if (app.subscription) h += sec("Subscriptions and purchases", `<p>To cancel, open iOS Settings, tap your name, then Subscriptions. To restore a purchase, use Restore Purchases in the app. Refunds are handled by Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>`);
   if (app.account) h += sec("Delete your account", `<p>You can delete your account in the app's settings, or email us to request it.</p>`);
   h += `<p><a href="privacy.html?app=${id}">Privacy Policy</a></p><p>&copy; ${DEVELOPER}</p>`;
   main.innerHTML = h;
-  setupContactForm();
+  setupFeedbackForm();
 }
 </script></body></html>
