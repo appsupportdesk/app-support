@@ -1,8 +1,32 @@
 const id = new URLSearchParams(location.search).get("app");
 const app = Object.prototype.hasOwnProperty.call(APPS, id) ? APPS[id] : null;
 const main = document.getElementById("main");
-const formUrl = `${FORM_URL}?usp=pp_url` + (app ? `&${FORM_APP_FIELD}=${encodeURIComponent(app.name)}` : "");
-const mail = EMAIL ? `<a href="mailto:${EMAIL}">${EMAIL}</a>` : `<a href="${formUrl}">contact form</a>`;
+const mail = EMAIL ? `<a href="mailto:${EMAIL}">${EMAIL}</a>` : `<a href="index.html?app=${app ? id : Object.keys(APPS)[0]}#contact">contact form</a>`;
+const contactForm = `<form id="contact">
+<label>Your email<input name="emailAddress" type="email" required maxlength="200" autocomplete="email"></label>
+<label>Message<textarea name="entry.528952602" rows="6" required maxlength="5000"></textarea></label>
+<button>Send message</button><p id="status" role="status"></p></form>`;
+function setupContactForm() {
+  const form = document.getElementById("contact");
+  const status = document.getElementById("status");
+  const button = form.querySelector("button");
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    button.disabled = true;
+    status.textContent = "Sending...";
+    try {
+      const body = new URLSearchParams(new FormData(form));
+      body.set("entry.2034268381", app.name);
+      await fetch(FORM_URL, { method: "POST", mode: "no-cors", credentials: "omit", body });
+      form.reset();
+      status.textContent = "Thank you. Your message was sent.";
+    } catch {
+      status.textContent = "Your message could not be sent. Please check your connection and try again.";
+    }
+    button.disabled = false;
+  });
+  if (location.hash === "#contact") form.scrollIntoView();
+}
 const sec = (title, body) => `<h2>${title}</h2>${body}`;
 const list = items => `<ul>${items.map(i => `<li>${i}</li>`).join("")}</ul>`;
 function appList(page, title) {
