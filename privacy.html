@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>Privacy Policy</title></head><body><main id="main"><noscript>Please enable JavaScript to view this page.</noscript></main><script src="config.js"></script><script src="common.js"></script>
+<script>
+if (!app) appList("privacy.html", "Privacy Policies");
+else {
+  document.title = `${app.name} Privacy Policy`;
+  let h = `<h1>${app.name} Privacy Policy</h1><p>Last updated: ${app.updated}</p><p>This policy explains how ${DEVELOPER} ("we") handles information in ${app.name}.</p>`;
+  const data = [];
+  if (app.localData) data.push("Content you enter or create in the app is stored on your device. It may be included in your device or iCloud backups, depending on your settings.");
+  if (app.account) data.push("Account information, such as your name and email address, which you provide when signing up. It is used to sign you in and run your account.");
+  if (app.analytics) data.push("Usage data, crash reports and device information, collected automatically by analytics tools to fix problems and improve the app.");
+  if (app.ads) data.push("Device identifiers, approximate location (from IP address) and ad interaction data, collected automatically by our advertising partners to show and measure ads.");
+  if (app.subscription) data.push("Purchase and subscription status, used to unlock paid features. Payments are processed by Apple; we do not receive your card details.");
+  data.push("Your email address and message, if you contact us. We use them only to respond.");
+  h += sec("Information we handle and why", list(data));
+  if (app.permissions.length) h += sec("Device permissions", `<p>The app asks for these only for the purposes listed. You can turn them off in iOS Settings.</p>` + list(app.permissions));
+  if (app.health) h += sec("Health data", `<p>Health information is used only to provide the app's health features. It is not used for advertising or marketing and is not sold. HealthKit access can be changed in iOS Settings or the Health app.</p>`);
+  const third = [...app.otherServices];
+  if (app.analytics) third.push("Analytics and crash reporting provider");
+  if (app.ads) third.push("Advertising partners. Where required, the app asks for your permission before tracking you.");
+  if (app.thirdPartyAI) third.push(`${app.thirdPartyAI}: content you choose to process with AI features is sent to this service, with your permission.`);
+  h += sec("Sharing with third parties", third.length
+    ? `<p>We share information only with service providers needed for the purposes above, or when the law requires it. They must protect it to the same or an equal standard as this policy.</p>` + list(third)
+    : `<p>We do not share your information with third parties, except when the law requires it.</p>`);
+  h += sec("Retention and deletion", `<p>Data stored on your device remains until you delete it in the app or remove the app (device backups are managed by you). Support emails and any data held by us or our providers are kept only as long as needed for the purposes above or as required by law.</p>`);
+  h += sec("Your choices", `<p>You can withdraw permissions in iOS Settings, and ask us to access or delete your data by emailing ${mail}.</p>`);
+  h += sec("Children", `<p>The app is not directed to children under 13, and we do not knowingly collect their personal information.</p>`);
+  h += sec("Changes", `<p>We may update this policy. Changes will be posted on this page with a new date.</p>`);
+  h += sec("Contact", `<p>${DEVELOPER}: ${mail}</p>`);
+  if (app.subscription) h += `<p><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (Apple Standard EULA)</a></p>`;
+  h += `<p><a href="index.html?app=${id}">Support</a></p>`;
+  main.innerHTML = h;
+}
+</script></body></html>

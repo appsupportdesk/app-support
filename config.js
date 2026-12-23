@@ -1,0 +1,21 @@
+// ===== শুধু এই ফাইলটা edit করুন =====
+const DEVELOPER = "Sample Developer";
+const EMAIL = "support@example.com";
+
+// প্রতিটা app এর জন্য একটা block। বাঁ পাশের key-টা URL এ যাবে: ?app=appx
+// true/false অবশ্যই app যা করে তার সাথে মিলিয়ে দিন।
+const APPS = {
+  appx: {
+    name: "App X",
+    updated: "December 23, 2026",
+    localData: true,      // user এর data ফোনেই save হয়
+    account: false,       // login / account আছে
+    ads: false,           // AdMob বা অন্য ad SDK
+    analytics: false,     // Firebase ইত্যাদি analytics / crash report
+    subscription: false,  // in-app purchase / subscription
+    health: false,        // health data বা HealthKit
+    thirdPartyAI: "",     // AI service এ data গেলে নাম লিখুন, যেমন "OpenAI"
+    otherServices: [],    // যেমন ["RevenueCat (purchase management)"]
+    permissions: []       // যেমন ["Camera: to scan documents", "Location: to show nearby places"]
+  }
+};
